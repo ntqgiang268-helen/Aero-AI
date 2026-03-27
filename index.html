@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aero AI — MLOps Platform | AI for Robotics · Drones · CCTVs</title>
+<meta name="description" content="Aero AI MLOps Platform: End-to-end AI pipeline for Robotics, Drones, and CCTV — from dataset to edge deployment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 30,9 30,23 16,30 2,23 2,9" fill="none" stroke="#398dca" stroke-width="1.5"/>
+            <polygon points="16,7 25,12 25,22 16,27 7,22 7,12" fill="#073a6f" stroke="#62d0ec" stroke-width="1"/>
+            <circle cx="16" cy="16" r="4" fill="#87edea"/>
+            <line x1="16" y1="7" x2="16" y2="12" stroke="#62d0ec" stroke-width="1"/>
+            <line x1="25" y1="12" x2="21" y2="14" stroke="#62d0ec" stroke-width="1"/>
+            <line x1="25" y1="22" x2="21" y2="20" stroke="#62d0ec" stroke-width="1"/>
+            <line x1="16" y1="27" x2="16" y2="22" stroke="#62d0ec" stroke-width="1"/>
+            <line x1="7" y1="22" x2="11" y2="20" stroke="#62d0ec" stroke-width="1"/>
+            <line x1="7" y1="12" x2="11" y2="14" stroke="#62d0ec" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-brand">AERO <span class="logo-ai">AI</span></span>
+          <span class="logo-slogan">AI FOR ROBOTICS · DRONES · CCTVs</span>
+        </div>
+      </div>
+
+      <div class="sidebar-project">
+        <div class="project-label">CURRENT PROJECT</div>
+        <div class="project-name">CCTV Traffic Monitoring</div>
+        <div class="project-badge">
+          <span class="badge-dot"></span>Active
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-module="setup" onclick="switchModule('setup',this)">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+            </svg>
+          </span>
+          <span class="nav-label">1 · Setup</span>
+          <span class="nav-status done">●</span>
+        </a>
+        <a href="#" class="nav-item" data-module="dataset" onclick="switchModule('dataset',this)">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+            </svg>
+          </span>
+          <span class="nav-label">2 · Dataset</span>
+          <span class="nav-status progress">◑</span>
+        </a>
+        <a href="#" class="nav-item" data-module="train" onclick="switchModule('train',this)">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </span>
+          <span class="nav-label">3 · Train</span>
+          <span class="nav-status idle">○</span>
+        </a>
+        <a href="#" class="nav-item" data-module="compile" onclick="switchModule('compile',this)">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="9" height="9"/><rect x="13" y="3" width="9" height="9"/>
+              <rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/>
+            </svg>
+          </span>
+          <span class="nav-label">4 · Compile</span>
+          <span class="nav-status idle">○</span>
+        </a>
+        <a href="#" class="nav-item" data-module="deploy" onclick="switchModule('deploy',this)">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </span>
+          <span class="nav-label">5 · Deploy</span>
+          <span class="nav-status idle">○</span>
+        </a>
+        <a href="#" class="nav-item" data-module="loop" onclick="switchModule('loop',this)">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+          </span>
+          <span class="nav-label">6 · Loop</span>
+          <span class="nav-status idle">○</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">AE</div>
+          <div class="user-info">
+            <div class="user-name">Aero Engineer</div>
+            <div class="user-role">ML Ops · Admin</div>
+          </div>
+          <div class="user-menu-dot">⋯</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════════════ MAIN CONTENT ══════════════ -->
+    <main class="main-content" id="mainContent">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb">
+            <span class="bc-project">CCTV Traffic Monitoring</span>
+            <span class="bc-sep">›</span>
+            <span class="bc-page" id="breadcrumbPage">1. Project Setup</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-pipeline">
+            <div class="pipeline-step done">Setup</div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step active">Dataset</div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step">Train</div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step">Compile</div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step">Deploy</div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-step">Loop</div>
+          </div>
+          <button class="btn-icon" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ════ MODULE PANELS ════ -->
+      <div class="modules-container">
+
+        <!-- ── MODULE 1: SETUP ── -->
+        <div class="module-panel active" id="mod-setup">
+          <div class="module-header">
+            <div class="module-num">01</div>
+            <div>
+              <h1 class="module-title">Project Setup</h1>
+              <p class="module-sub">Configure workspace, team access, and storage before training begins.</p>
+            </div>
+            <div class="module-status-badge done">Setup Complete</div>
+          </div>
+
+          <div class="setup-grid">
+            <!-- Project Info Card -->
+            <div class="card card-span2">
+              <div class="card-header">
+                <span class="card-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                </span>
+                Project Overview
+              </div>
+              <div class="project-overview">
+                <div class="overview-field">
+                  <span class="field-label">Project Name</span>
+                  <span class="field-value highlight">CCTV Traffic Monitoring</span>
+                </div>
+                <div class="overview-field">
+                  <span class="field-label">Task Type</span>
+                  <span class="field-value">Object Detection</span>
+                </div>
+                <div class="overview-field">
+                  <span class="field-label">Target Platform</span>
+                  <span class="field-value">NVIDIA Jetson Orin</span>
+                </div>
+                <div class="overview-field">
+                  <span class="field-label">Created</span>
+                  <span class="field-value">Mar 27, 2026</span>
+                </div>
+                <div class="overview-field">
+                  <span class="field-label">Workspace ID</span>
+                  <span class="field-value mono">ws-aero-cctv-0382</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Create Workspace -->
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+                </span>
+                Workspace
+              </div>
+              <p class="card-desc">Isolated environment with version control, compute quotas, and RBAC.</p>
+              <button class="btn btn-primary" onclick="btnAction(this,'Workspace Created!')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                Create Workspace
+              </button>
+            </div>
+
+            <!-- Invite Team -->
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon aqua">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                Team Access
+              </div>
+              <p class="card-desc">Collaborate with role-based permissions across your organization.</p>
+              <div class="select-row">
+                <select class="mini-select" id="roleSelect">
+                  <option>Admin</option>
+                  <option>ML Engineer</option>
+                  <option>Annotator</option>
+                  <option>Viewer</option>
+                </select>
+                <button class="btn btn-secondary" onclick="btnAction(this,'Invite Sent!')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                  Invite Team
+                </button>
+              </div>
+            </div>
+
+            <!-- Connect Storage -->
+            <div class="card card-action card-span2">
+              <div class="card-header">
+                <span class="card-icon green">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                </span>
+                Connect Storage (BYOS)
+              </div>
+              <div class="storage-options">
+                <label class="storage-opt selected" id="stg-aws" onclick="selectStorage('aws')">
+                  <div class="storage-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                  </div>
+                  <span>AWS S3</span>
+                </label>
+                <label class="storage-opt" id="stg-azure" onclick="selectStorage('azure')">
+                  <div class="storage-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  </div>
+                  <span>Azure Blob</span>
+                </label>
+                <label class="storage-opt" id="stg-local" onclick="selectStorage('local')">
+                  <div class="storage-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                  </div>
+                  <span>Local Server</span>
+                </label>
+              </div>
+              <button class="btn btn-primary" style="margin-top:12px" onclick="btnAction(this,'Storage Connected! Bucket: aero-cctv-ds')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                Connect Storage
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MODULE 2: DATASET ── -->
+        <div class="module-panel" id="mod-dataset">
+          <div class="module-header">
+            <div class="module-num">02</div>
+            <div>
+              <h1 class="module-title">Data Preparation</h1>
+              <p class="module-sub">Label, auto-annotate, and version your training dataset.</p>
+            </div>
+            <div class="module-status-badge active">In Progress</div>
+          </div>
+
+          <div class="dataset-grid">
+            <!-- Stats row -->
+            <div class="stat-strips">
+              <div class="stat-strip">
+                <div class="ss-val">12,847</div>
+                <div class="ss-label">Total Images</div>
+              </div>
+              <div class="stat-strip">
+                <div class="ss-val">9,204</div>
+                <div class="ss-label">Annotated</div>
+              </div>
+              <div class="stat-strip">
+                <div class="ss-val">71.6%</div>
+                <div class="ss-label">Progress</div>
+              </div>
+              <div class="stat-strip">
+                <div class="ss-val">4</div>
+                <div class="ss-label">Classes</div>
+              </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="card card-span4">
+              <div class="card-header">Annotation Progress</div>
+              <div class="progress-label-row">
+                <span>9,204 / 12,847 images annotated</span><span>71.6%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" style="width:71.6%"></div>
+              </div>
+              <div class="class-chips">
+                <div class="chip"><span class="chip-dot" style="background:#62d0ec"></span>Vehicle <span class="chip-count">4,821</span></div>
+                <div class="chip"><span class="chip-dot" style="background:#87edea"></span>Pedestrian <span class="chip-count">2,903</span></div>
+                <div class="chip"><span class="chip-dot" style="background:#398dca"></span>Motorcycle <span class="chip-count">1,240</span></div>
+                <div class="chip"><span class="chip-dot" style="background:#073a6f; border:1px solid #398dca"></span>Traffic Sign <span class="chip-count">240</span></div>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                </span>
+                Object Labels
+              </div>
+              <p class="card-desc">Define detection classes with hierarchy and attributes.</p>
+              <button class="btn btn-primary" onclick="btnAction(this,'Label Studio Opened')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Create Object Labels
+              </button>
+            </div>
+
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon aqua">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                AI Auto-Annotation
+              </div>
+              <p class="card-desc">Use foundation model prompting to auto-box objects at scale.</p>
+              <button class="btn btn-primary" onclick="btnAction(this,'Auto-boxing 3,643 images...')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Use AI Prompting (Auto-box)
+              </button>
+            </div>
+
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                Quality Review
+              </div>
+              <p class="card-desc">Inspect annotations with AI-assisted error detection and consensus scoring.</p>
+              <button class="btn btn-secondary" onclick="btnAction(this,'Review Mode Active')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Review Dataset
+              </button>
+            </div>
+
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon green">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                Version Control
+              </div>
+              <p class="card-desc">Lock current snapshot as an immutable, referenceable dataset version.</p>
+              <button class="btn btn-primary" onclick="btnAction(this,'Dataset v1.0 Created & Locked!')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Create Dataset Version 1.0
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MODULE 3: TRAIN ── -->
+        <div class="module-panel" id="mod-train">
+          <div class="module-header">
+            <div class="module-num">03</div>
+            <div>
+              <h1 class="module-title">Model Training</h1>
+              <p class="module-sub">Select a base architecture, configure hyperparameters, and monitor training.</p>
+            </div>
+            <div class="module-status-badge">Ready</div>
+          </div>
+
+          <div class="train-grid">
+            <!-- Config Card -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-icon blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </span>
+                Model Configuration
+              </div>
+              <div class="form-group">
+                <label class="form-label">Base Architecture</label>
+                <select class="form-select" id="modelSelect">
+                  <option>YOLOv8-M (recommended)</option>
+                  <option>YOLOv8-S (fast)</option>
+                  <option>YOLOv8-L (accurate)</option>
+                  <option>RT-DETR</option>
+                  <option>EfficientDet-D2</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Epochs</label>
+                <div class="range-row">
+                  <input type="range" class="form-range" min="10" max="300" value="100" id="epochRange" oninput="document.getElementById('epochVal').textContent=this.value">
+                  <span class="range-val" id="epochVal">100</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Batch Size</label>
+                <div class="range-row">
+                  <input type="range" class="form-range" min="4" max="64" step="4" value="16" id="batchRange" oninput="document.getElementById('batchVal').textContent=this.value">
+                  <span class="range-val" id="batchVal">16</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Dataset Split</label>
+                <div class="split-visual">
+                  <div class="split-bar train-bar" style="width:70%"><span>Train 70%</span></div>
+                  <div class="split-bar val-bar" style="width:20%"><span>Val 20%</span></div>
+                  <div class="split-bar test-bar" style="width:10%"><span>Test 10%</span></div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="startTraining()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                Configure & Start Training
+              </button>
+            </div>
+
+            <!-- Training Graphs -->
+            <div class="card">
+              <div class="card-header">Live Training Metrics <span class="live-dot"></span></div>
+              <div class="charts-row">
+                <div class="mini-chart-wrap">
+                  <div class="chart-label">Loss</div>
+                  <canvas id="lossChart" width="160" height="80"></canvas>
+                </div>
+                <div class="mini-chart-wrap">
+                  <div class="chart-label">mAP@0.5</div>
+                  <canvas id="mapChart" width="160" height="80"></canvas>
+                </div>
+              </div>
+              <div class="train-stats-row">
+                <div class="ts"><div class="ts-v">0.312</div><div class="ts-l">Box Loss</div></div>
+                <div class="ts"><div class="ts-v" style="color:#87edea">87.4%</div><div class="ts-l">mAP@0.5</div></div>
+                <div class="ts"><div class="ts-v">68/100</div><div class="ts-l">Epoch</div></div>
+                <div class="ts"><div class="ts-v">2h 14m</div><div class="ts-l">Elapsed</div></div>
+              </div>
+              <div class="training-progress-row">
+                <span>Training progress</span><span>68%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill animated" style="width:68%"></div>
+              </div>
+            </div>
+
+            <!-- Confusion Matrix -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-icon blue">⚡</span>
+                Confusion Matrix
+              </div>
+              <div class="confusion-matrix" id="confMatrix"></div>
+              <div class="confusion-note">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Confusion: <strong>Motorcycle → Vehicle</strong> (6.2% misclassification)
+              </div>
+              <button class="btn btn-secondary btn-full" style="margin-top:12px" onclick="btnAction(this,'Saved to Registry: v0.1-68ep')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                Save to Model Registry
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MODULE 4: COMPILE ── -->
+        <div class="module-panel" id="mod-compile">
+          <div class="module-header">
+            <div class="module-num">04</div>
+            <div>
+              <h1 class="module-title">Hardware Optimization</h1>
+              <p class="module-sub">Compress, quantize, and export your model for target edge hardware.</p>
+            </div>
+            <div class="module-status-badge">Ready</div>
+          </div>
+
+          <div class="compile-grid">
+            <!-- Hardware Select -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-icon blue">🎯</span>
+                Target Hardware
+              </div>
+              <div class="hw-grid">
+                <div class="hw-card selected" id="hw-jetson" onclick="selectHW('jetson')">
+                  <div class="hw-icon">🟢</div>
+                  <div class="hw-name">NVIDIA Jetson Orin</div>
+                  <div class="hw-spec">TensorRT · FP16/INT8</div>
+                </div>
+                <div class="hw-card" id="hw-intel" onclick="selectHW('intel')">
+                  <div class="hw-icon">🔵</div>
+                  <div class="hw-name">Intel OpenVINO</div>
+                  <div class="hw-spec">NCS2 · Myriad X</div>
+                </div>
+                <div class="hw-card" id="hw-rk" onclick="selectHW('rk')">
+                  <div class="hw-icon">🟠</div>
+                  <div class="hw-name">Rockchip RK3588</div>
+                  <div class="hw-spec">RKNN · NPU 6TOPS</div>
+                </div>
+                <div class="hw-card" id="hw-hailo" onclick="selectHW('hailo')">
+                  <div class="hw-icon">🟣</div>
+                  <div class="hw-name">Hailo-8</div>
+                  <div class="hw-spec">26 TOPS · M.2</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Benchmark -->
+            <div class="card">
+              <div class="card-header">📊 Performance Benchmark</div>
+              <div class="bench-compare">
+                <div class="bench-col">
+                  <div class="bench-label">Before Optimization</div>
+                  <div class="bench-metric">
+                    <span class="bm-key">Model Size</span>
+                    <div class="bm-bar-wrap">
+                      <div class="bm-bar" style="width:100%; background:rgba(255,80,80,0.3)"></div>
+                    </div>
+                    <span class="bm-val bad">25 MB</span>
+                  </div>
+                  <div class="bench-metric">
+                    <span class="bm-key">Inference</span>
+                    <div class="bm-bar-wrap">
+                      <div class="bm-bar" style="width:100%; background:rgba(255,80,80,0.3)"></div>
+                    </div>
+                    <span class="bm-val bad">15 ms</span>
+                  </div>
+                  <div class="bench-metric">
+                    <span class="bm-key">Memory</span>
+                    <div class="bm-bar-wrap">
+                      <div class="bm-bar" style="width:100%; background:rgba(255,80,80,0.3)"></div>
+                    </div>
+                    <span class="bm-val bad">1.8 GB</span>
+                  </div>
+                </div>
+                <div class="bench-arrow">→</div>
+                <div class="bench-col">
+                  <div class="bench-label">After Optimization</div>
+                  <div class="bench-metric">
+                    <span class="bm-key">Model Size</span>
+                    <div class="bm-bar-wrap">
+                      <div class="bm-bar" style="width:20%; background:rgba(135,237,234,0.3)"></div>
+                    </div>
+                    <span class="bm-val good">5 MB</span>
+                  </div>
+                  <div class="bench-metric">
+                    <span class="bm-key">Inference</span>
+                    <div class="bm-bar-wrap">
+                      <div class="bm-bar" style="width:20%; background:rgba(135,237,234,0.3)"></div>
+                    </div>
+                    <span class="bm-val good">3 ms</span>
+                  </div>
+                  <div class="bench-metric">
+                    <span class="bm-key">Memory</span>
+                    <div class="bm-bar-wrap">
+                      <div class="bm-bar" style="width:25%; background:rgba(135,237,234,0.3)"></div>
+                    </div>
+                    <span class="bm-val good">460 MB</span>
+                  </div>
+                </div>
+              </div>
+              <div class="speedup-badges">
+                <div class="speedup-badge"><span class="sb-val">5×</span><span class="sb-label">Smaller</span></div>
+                <div class="speedup-badge"><span class="sb-val">5×</span><span class="sb-label">Faster</span></div>
+                <div class="speedup-badge"><span class="sb-val">4×</span><span class="sb-label">Less RAM</span></div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="card card-action">
+              <div class="card-header">⚖️ Compression</div>
+              <p class="card-desc">INT8 quantization + pruning + layer fusion for maximum speed.</p>
+              <button class="btn btn-primary" onclick="btnAction(this,'Compressing... INT8 Quant active')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+                Compress Model
+              </button>
+            </div>
+            <div class="card card-action">
+              <div class="card-header">📸 Calibration</div>
+              <p class="card-desc">Upload 100–200 representative images for INT8 calibration accuracy.</p>
+              <button class="btn btn-secondary" onclick="btnAction(this,'Upload: 150 calibration images')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                Upload Calibration Images
+              </button>
+            </div>
+            <div class="card card-action card-span2">
+              <div class="card-header">🚀 Export</div>
+              <p class="card-desc">Generate optimized deployment artifacts (.engine, .blob, .rknn) for the selected target.</p>
+              <button class="btn btn-primary" onclick="btnAction(this,'Exported: model_jetson_orin_int8.engine (5.2MB)')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Export Optimized Model
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MODULE 5: DEPLOY ── -->
+        <div class="module-panel" id="mod-deploy">
+          <div class="module-header">
+            <div class="module-num">05</div>
+            <div>
+              <h1 class="module-title">Real-World Deployment</h1>
+              <p class="module-sub">Test live inference, download your deployment package, and integrate with edge devices.</p>
+            </div>
+            <div class="module-status-badge">Ready</div>
+          </div>
+
+          <div class="deploy-grid">
+            <!-- Video Playground -->
+            <div class="card card-span2">
+              <div class="card-header">
+                <span class="card-icon blue">🎬</span>
+                Video Test Playground
+                <span class="live-dot" style="margin-left:8px"></span>
+                <span style="font-size:11px; color:#87edea; margin-left:4px">LIVE INFERENCE</span>
+              </div>
+              <div class="video-playground" id="playground">
+                <div class="vp-feed">
+                  <div class="vp-scanline"></div>
+                  <!-- Simulated detection boxes -->
+                  <div class="det-box" style="left:15%;top:30%;width:18%;height:22%;border-color:#62d0ec">
+                    <div class="det-label" style="background:#62d0ec">Vehicle 94%</div>
+                  </div>
+                  <div class="det-box" style="left:55%;top:25%;width:14%;height:26%;border-color:#87edea">
+                    <div class="det-label" style="background:#87edea; color:#0e131a">Vehicle 91%</div>
+                  </div>
+                  <div class="det-box" style="left:38%;top:55%;width:8%;height:18%;border-color:#398dca">
+                    <div class="det-label" style="background:#398dca">Pedestrian 88%</div>
+                  </div>
+                  <div class="det-box" style="left:72%;top:50%;width:9%;height:15%;border-color:#f59e0b">
+                    <div class="det-label" style="background:#f59e0b; color:#0e131a">Motorcycle 79%</div>
+                  </div>
+                  <div class="vp-stats">
+                    <span>FPS: <strong>32.4</strong></span>
+                    <span>Inference: <strong>3.1ms</strong></span>
+                    <span>Detections: <strong>4</strong></span>
+                    <span>Hardware: <strong>Jetson Orin</strong></span>
+                  </div>
+                  <div class="vp-overlay-text">TRAFFIC INTERSECTION · CAMERA 03 · HD 1080p</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Download -->
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon aqua">📦</span>
+                Deployment Package
+              </div>
+              <div class="package-contents">
+                <div class="pkg-item">📄 model_jetson_orin_int8.engine</div>
+                <div class="pkg-item">🐍 inference.py · REST API</div>
+                <div class="pkg-item">🐳 Dockerfile · docker-compose.yml</div>
+                <div class="pkg-item">📋 CCTV_Integration_Guide.pdf</div>
+                <div class="pkg-item">🔧 config.yaml</div>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="btnAction(this,'Downloading: deploy_cctv_v1.0.zip (18.3MB)')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Deployment Package (ZIP)
+              </button>
+            </div>
+
+            <!-- Integration Guide -->
+            <div class="card card-action">
+              <div class="card-header">
+                <span class="card-icon blue">⚙️</span>
+                Integration Scripts
+              </div>
+              <div class="code-snippet">
+                <div class="cs-header">
+                  <span>Python · RTSP CCTV Stream</span>
+                  <button class="cs-copy" onclick="btnAction(this,'Copied!')">Copy</button>
+                </div>
+                <pre class="cs-code"><span class="c-kw">import</span> aero_sdk <span class="c-kw">as</span> aero
+model = aero.load(<span class="c-str">"model.engine"</span>)
+stream = aero.RTSPStream(<span class="c-str">"rtsp://cam03"</span>)
+<span class="c-kw">for</span> frame <span class="c-kw">in</span> stream:
+    dets = model.detect(frame)
+    aero.draw(frame, dets)</pre>
+              </div>
+              <button class="btn btn-secondary btn-full" onclick="btnAction(this,'Integration Guide Opened')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                View Integration Scripts & CCTV Guide
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MODULE 6: LOOP ── -->
+        <div class="module-panel" id="mod-loop">
+          <div class="module-header">
+            <div class="module-num">06</div>
+            <div>
+              <h1 class="module-title">Monitoring & Feedback Loop</h1>
+              <p class="module-sub">Live performance tracking, error collection, and continuous improvement pipeline.</p>
+            </div>
+            <div class="module-status-badge active">Monitoring</div>
+          </div>
+
+          <div class="loop-grid">
+            <!-- Performance KPIs -->
+            <div class="card card-span3">
+              <div class="card-header">📈 Live Performance Dashboard</div>
+              <div class="kpi-row">
+                <div class="kpi">
+                  <div class="kpi-ring" data-val="91">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#0e131a" stroke-width="8"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#87edea" stroke-width="8" stroke-dasharray="182" stroke-dashoffset="16" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                    </svg>
+                    <div class="kpi-val">91%</div>
+                  </div>
+                  <div class="kpi-label">mAP@0.5</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-ring">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#0e131a" stroke-width="8"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#62d0ec" stroke-width="8" stroke-dasharray="182" stroke-dashoffset="20" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                    </svg>
+                    <div class="kpi-val">89%</div>
+                  </div>
+                  <div class="kpi-label">Precision</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-ring">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#0e131a" stroke-width="8"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#398dca" stroke-width="8" stroke-dasharray="182" stroke-dashoffset="26" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                    </svg>
+                    <div class="kpi-val">86%</div>
+                  </div>
+                  <div class="kpi-label">Recall</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-ring">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#0e131a" stroke-width="8"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#87edea" stroke-width="8" stroke-dasharray="182" stroke-dashoffset="145" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                    </svg>
+                    <div class="kpi-val">21%</div>
+                  </div>
+                  <div class="kpi-label">Error Rate</div>
+                </div>
+              </div>
+              <div class="speed-stats">
+                <div class="ss-item"><span class="ss-k">Avg FPS</span><span class="ss-v">32.4</span></div>
+                <div class="ss-item"><span class="ss-k">P95 Latency</span><span class="ss-v">4.2ms</span></div>
+                <div class="ss-item"><span class="ss-k">Uptime</span><span class="ss-v" style="color:#87edea">99.7%</span></div>
+                <div class="ss-item"><span class="ss-k">Frames/Day</span><span class="ss-v">2.8M</span></div>
+              </div>
+            </div>
+
+            <!-- Error Collection -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-icon blue">🚨</span>
+                Error Collection (Hard Cases)
+              </div>
+              <div class="error-items">
+                <div class="error-item">
+                  <div class="error-thumb rain"></div>
+                  <div class="error-meta">
+                    <div class="error-type">Heavy Rain</div>
+                    <div class="error-ts">2026-03-27 · 02:14:31</div>
+                    <div class="error-count">312 false neg.</div>
+                  </div>
+                  <div class="error-sev high">High</div>
+                </div>
+                <div class="error-item">
+                  <div class="error-thumb fog"></div>
+                  <div class="error-meta">
+                    <div class="error-type">Dense Fog</div>
+                    <div class="error-ts">2026-03-26 · 05:42:07</div>
+                    <div class="error-count">198 false neg.</div>
+                  </div>
+                  <div class="error-sev med">Med</div>
+                </div>
+                <div class="error-item">
+                  <div class="error-thumb night"></div>
+                  <div class="error-meta">
+                    <div class="error-type">Night Glare</div>
+                    <div class="error-ts">2026-03-25 · 22:08:55</div>
+                    <div class="error-count">87 false pos.</div>
+                  </div>
+                  <div class="error-sev low">Low</div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="btnAction(this,'Retraining queued with 597 hard cases')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                Retrain with Error Data
+              </button>
+            </div>
+
+            <!-- Version Timeline -->
+            <div class="card card-span4">
+              <div class="card-header">🔖 Model Version Timeline</div>
+              <div class="version-timeline">
+                <div class="vt-item done">
+                  <div class="vt-dot"></div>
+                  <div class="vt-content">
+                    <div class="vt-ver">Version 1.0</div>
+                    <div class="vt-date">Mar 15, 2026</div>
+                    <div class="vt-tags"><span class="vtag">Baseline</span><span class="vtag">mAP 81%</span><span class="vtag">25ms</span></div>
+                  </div>
+                </div>
+                <div class="vt-line"></div>
+                <div class="vt-item done">
+                  <div class="vt-dot"></div>
+                  <div class="vt-content">
+                    <div class="vt-ver">Version 1.1</div>
+                    <div class="vt-date">Mar 20, 2026</div>
+                    <div class="vt-tags"><span class="vtag">+Night data</span><span class="vtag">mAP 86%</span><span class="vtag">INT8 Quant</span></div>
+                  </div>
+                </div>
+                <div class="vt-line"></div>
+                <div class="vt-item active">
+                  <div class="vt-dot pulse"></div>
+                  <div class="vt-content">
+                    <div class="vt-ver">Version 1.2 <span class="vt-current">CURRENT</span></div>
+                    <div class="vt-date">Mar 27, 2026</div>
+                    <div class="vt-tags"><span class="vtag active-tag">+Rain/Fog</span><span class="vtag active-tag">mAP 91%</span><span class="vtag active-tag">3ms · 5MB</span></div>
+                  </div>
+                </div>
+                <div class="vt-line dashed"></div>
+                <div class="vt-item future">
+                  <div class="vt-dot future-dot"></div>
+                  <div class="vt-content">
+                    <div class="vt-ver">Version 1.3</div>
+                    <div class="vt-date">~Apr 10, 2026</div>
+                    <div class="vt-tags"><span class="vtag future-tag">Planned</span><span class="vtag future-tag">+Hard Cases</span><span class="vtag future-tag">mAP 94%+</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
