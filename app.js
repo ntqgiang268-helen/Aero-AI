@@ -332,6 +332,229 @@ function drawLine(ctx, pts, W, H, color, gradColor, invert) {
 /* ══════════ INIT ══════════ */
 document.addEventListener('DOMContentLoaded', () => {
   buildConfusionMatrix();
-  // small delay for chart tab visibility
   setTimeout(drawCharts, 200);
 });
+
+/* ══════════════════════════════════════
+   MODAL SYSTEM
+══════════════════════════════════════ */
+function openModal(id) {
+  document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+  document.getElementById(id).style.display = 'flex';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if (abInterval) { clearInterval(abInterval); abInterval = null; }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ══════════════════════════════════════
+   ① LABEL MANAGER
+══════════════════════════════════════ */
+const defaultLabels = [
+  { name: 'Vehicle',      color: '#62d0ec', count: 4821 },
+  { name: 'Pedestrian',   color: '#87edea', count: 2903 },
+  { name: 'Motorcycle',   color: '#398dca', count: 1240 },
+  { name: 'Traffic Sign', color: '#073a6f', count: 240  },
+];
+let labelData = JSON.parse(localStorage.getItem('aero_labels') || 'null') || [...defaultLabels];
+
+function initLabels() {
+  renderLabels();
+  document.getElementById('newLabelName').focus();
+}
+
+function renderLabels() {
+  const list = document.getElementById('labelList');
+  if (!labelData.length) {
+    list.innerHTML = '<div class="label-empty">No labels yet — add your first class above.</div>';
+    return;
+  }
+  list.innerHTML = labelData.map((l, i) => `
+    <div class="label-item">
+      <div class="label-swatch" style="background:${l.color}"></div>
+      <span class="label-name">${l.name}</span>
+      <span class="label-count">${l.count.toLocaleString()} annotations</span>
+      <button class="label-del" onclick="deleteLabel(${i})" title="Delete">✕</button>
+    </div>`).join('');
+}
+
+function addLabel() {
+  const name = document.getElementById('newLabelName').value.trim();
+  if (!name) { showToast('⚠️ Enter a class name first'); return; }
+  if (labelData.find(l => l.name.toLowerCase() === name.toLowerCase())) {
+    showToast('⚠️ Label already exists'); return;
+  }
+  const color = document.getElementById('newLabelColor').value;
+  labelData.push({ name, color, count: 0 });
+  document.getElementById('newLabelName').value = '';
+  renderLabels();
+  showToast(`✅ Class "${name}" added`);
+}
+
+function deleteLabel(i) {
+  const name = labelData[i].name;
+  labelData.splice(i, 1);
+  renderLabels();
+  showToast(`🗑️ Removed class "${name}"`);
+}
+
+function saveLabels() {
+  localStorage.setItem('aero_labels', JSON.stringify(labelData));
+  closeModal();
+  showToast(`✅ ${labelData.length} labels saved to project`);
+}
+
+/* ══════════════════════════════════════
+   ② AI AUTO-BOX
+══════════════════════════════════════ */
+let abInterval = null;
+let abDoneCount = 0;
+const TOTAL_IMGS = 12847;
+
+function resetAutobox() {
+  abDoneCount = 0;
+  document.getElementById('abIdle').style.display = 'block';
+  document.getElementById('abRunning').style.display = 'none';
+  document.getElementById('abFill').style.width = '0%';
+  document.getElementById('abDone').textContent = '0';
+  document.getElementById('abStartBtn').disabled = false;
+  document.getElementById('abStartBtn').innerHTML = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Start Auto-boxing`;
+  if (abInterval) { clearInterval(abInterval); abInterval = null; }
+}
+
+function startAutobox() {
+  const btn = document.getElementById('abStartBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Initializing AI Model...';
+
+  // build grid
+  const grid = document.getElementById('abAnimGrid');
+  grid.innerHTML = Array(24).fill('<div class="ab-cell"></div>').join('');
+  const cells = grid.querySelectorAll('.ab-cell');
+
+  setTimeout(() => {
+    document.getElementById('abIdle').style.display = 'none';
+    document.getElementById('abRunning').style.display = 'block';
+    btn.textContent = '🤖 Running...';
+    let cellIdx = 0;
+    abInterval = setInterval(() => {
+      const step = Math.floor(Math.random() * 180 + 120);
+      abDoneCount = Math.min(abDoneCount + step, TOTAL_IMGS);
+      const pct = abDoneCount / TOTAL_IMGS;
+      document.getElementById('abFill').style.width = (pct * 100) + '%';
+      document.getElementById('abDone').textContent = abDoneCount.toLocaleString();
+      // animate cells
+      if (cellIdx < cells.length) {
+        if (cellIdx > 0) cells[cellIdx - 1].classList.remove('processing');
+        cells[cellIdx].classList.add('processing');
+        setTimeout(() => {
+          cells[cellIdx].classList.remove('processing');
+          cells[cellIdx].classList.add('done');
+        }, 400);
+        cellIdx++;
+      }
+      if (abDoneCount >= TOTAL_IMGS) {
+        clearInterval(abInterval); abInterval = null;
+        Array.from(cells).forEach(c => { c.classList.remove('processing'); c.classList.add('done'); });
+        btn.innerHTML = '✅ Auto-boxing Complete!';
+        showToast('🤖 AI Auto-boxing done! 12,847 images annotated.');
+      }
+    }, 280);
+  }, 800);
+}
+
+/* ══════════════════════════════════════
+   ③ REVIEW DATASET
+══════════════════════════════════════ */
+const reviewScenes = ['🌆','🌉','🚦','🛣️','🚗','🏙️','🌃','🌁','🚧','🛤️','🌄','🌇'];
+const reviewBoxColors = ['#62d0ec','#87edea','#398dca','#f59e0b'];
+const reviewBoxLabels = ['Car','Person','Moto','Sign'];
+let reviewStates = [];
+
+function buildReviewGrid() {
+  const grid = document.getElementById('reviewGrid');
+  reviewStates = Array(36).fill(null).map((_, i) => ({
+    scene: reviewScenes[i % reviewScenes.length],
+    status: i < 28 ? 'ok' : i < 33 ? 'issue' : null,
+    boxes: Array(Math.floor(Math.random() * 3) + 1).fill(null).map(() => ({
+      left: 10 + Math.random() * 50, top: 10 + Math.random() * 50,
+      w: 20 + Math.random() * 25, h: 20 + Math.random() * 25,
+      cls: Math.floor(Math.random() * 4)
+    }))
+  }));
+  renderReviewGrid('all');
+}
+
+function renderReviewGrid(filter) {
+  const grid = document.getElementById('reviewGrid');
+  grid.innerHTML = reviewStates
+    .filter(r => filter === 'all' || (filter === 'ok' && r.status === 'ok') || (filter === 'issue' && r.status === 'issue'))
+    .map((r, i) => {
+      const realIdx = filter === 'all' ? i : reviewStates.indexOf(r);
+      const badge = r.status === 'ok' ? '✅' : r.status === 'issue' ? '⚠️' : '';
+      const boxes = r.boxes.map(b => `<div class="rv-box" style="left:${b.left}%;top:${b.top}%;width:${b.w}%;height:${b.h}%;border-color:${reviewBoxColors[b.cls]};color:${reviewBoxColors[b.cls]}">${reviewBoxLabels[b.cls]}</div>`).join('');
+      return `<div class="rv-cell ${r.status||''}" onclick="toggleReview(${realIdx})" title="Click to toggle status">
+        <div class="rv-bg" style="background:linear-gradient(160deg,#08111e,#0d1a2e)">${r.scene}</div>
+        <div class="rv-boxes">${boxes}</div>
+        ${badge ? `<div class="rv-badge">${badge}</div>` : ''}
+      </div>`;
+    }).join('');
+}
+
+function toggleReview(i) {
+  const r = reviewStates[i];
+  r.status = r.status === 'ok' ? 'issue' : r.status === 'issue' ? null : 'ok';
+  renderReviewGrid('all');
+}
+
+function filterReview(type, btn) {
+  document.querySelectorAll('.review-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReviewGrid(type);
+}
+
+/* ══════════════════════════════════════
+   ④ DATASET VERSION
+══════════════════════════════════════ */
+function initVersionModal() {
+  const now = new Date();
+  document.getElementById('verDate').textContent = now.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  renderVersionHistory();
+}
+
+function renderVersionHistory() {
+  const saved = JSON.parse(localStorage.getItem('aero_versions') || '[]');
+  const list = document.getElementById('verHistList');
+  if (!saved.length) {
+    list.innerHTML = '<div class="label-empty" style="padding:12px">No versions created yet.</div>';
+    return;
+  }
+  list.innerHTML = saved.map(v => `
+    <div class="ver-hist-item">
+      <span class="ver-hist-name">${v.name}</span>
+      <span class="ver-hist-desc">${v.desc}</span>
+      <span class="ver-hist-date">${v.date}</span>
+      <span class="ver-hist-lock">🔒</span>
+    </div>`).join('');
+}
+
+function createVersion() {
+  const name = document.getElementById('verName').value.trim() || 'v1.0';
+  const desc = document.getElementById('verDesc').value.trim() || '';
+  const date = new Date().toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  const saved = JSON.parse(localStorage.getItem('aero_versions') || '[]');
+  if (saved.find(v => v.name === name)) {
+    showToast(`⚠️ Version "${name}" already exists`); return;
+  }
+  saved.push({ name, desc, date });
+  localStorage.setItem('aero_versions', JSON.stringify(saved));
+  closeModal();
+  showToast(`🔒 Dataset ${name} created & locked! Immutable snapshot saved.`);
+}

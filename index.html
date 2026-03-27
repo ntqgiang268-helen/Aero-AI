@@ -381,7 +381,7 @@
                 Object Labels
               </div>
               <p class="card-desc">Define detection classes with hierarchy and attributes.</p>
-              <button class="btn btn-primary" onclick="btnAction(this,'Label Studio Opened')">
+              <button class="btn btn-primary" onclick="openModal('modalLabels'); initLabels()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 Create Object Labels
               </button>
@@ -395,7 +395,7 @@
                 AI Auto-Annotation
               </div>
               <p class="card-desc">Use foundation model prompting to auto-box objects at scale.</p>
-              <button class="btn btn-primary" onclick="btnAction(this,'Auto-boxing 3,643 images...')">
+              <button class="btn btn-primary" onclick="openModal('modalAutobox'); resetAutobox()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 Use AI Prompting (Auto-box)
               </button>
@@ -409,7 +409,7 @@
                 Quality Review
               </div>
               <p class="card-desc">Inspect annotations with AI-assisted error detection and consensus scoring.</p>
-              <button class="btn btn-secondary" onclick="btnAction(this,'Review Mode Active')">
+              <button class="btn btn-secondary" onclick="openModal('modalReview'); buildReviewGrid()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 Review Dataset
               </button>
@@ -423,7 +423,7 @@
                 Version Control
               </div>
               <p class="card-desc">Lock current snapshot as an immutable, referenceable dataset version.</p>
-              <button class="btn btn-primary" onclick="btnAction(this,'Dataset v1.0 Created & Locked!')">
+              <button class="btn btn-primary" onclick="openModal('modalVersion'); initVersionModal()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 Create Dataset Version 1.0
               </button>
@@ -914,6 +914,163 @@ stream = aero.RTSPStream(<span class="c-str">"rtsp://cam03"</span>)
 
   <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
+
+  <!-- ══════ MODAL OVERLAY ══════ -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+
+    <!-- ① CREATE OBJECT LABELS modal -->
+    <div class="modal" id="modalLabels">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#62d0ec" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Object Label Manager
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="label-add-row">
+          <input type="text" class="label-input" id="newLabelName" placeholder="Class name (e.g. Vehicle)" maxlength="32">
+          <input type="color" class="label-color-pick" id="newLabelColor" value="#62d0ec" title="Pick label color">
+          <button class="btn btn-primary" onclick="addLabel()" style="white-space:nowrap">+ Add Class</button>
+        </div>
+        <div class="label-list" id="labelList"></div>
+        <div class="modal-footer">
+          <span class="modal-hint">💡 Labels are used to annotate objects in your training images</span>
+          <button class="btn btn-primary" onclick="saveLabels()">Save Labels</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② AI AUTO-BOX modal -->
+    <div class="modal" id="modalAutobox">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#87edea" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          AI Auto-Annotation Engine
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="autobox-config">
+          <div class="ab-field">
+            <label class="form-label">Foundation Model</label>
+            <select class="form-select">
+              <option>Grounding DINO (recommended)</option>
+              <option>SAM 2 + Text Prompt</option>
+              <option>CLIP + Zero-shot</option>
+            </select>
+          </div>
+          <div class="ab-field">
+            <label class="form-label">Confidence Threshold</label>
+            <div class="range-row">
+              <input type="range" class="form-range" min="30" max="95" value="65" id="abConfRange" oninput="document.getElementById('abConfVal').textContent=this.value+'%'">
+              <span class="range-val" id="abConfVal">65%</span>
+            </div>
+          </div>
+          <div class="ab-field">
+            <label class="form-label">Text Prompt (describe objects)</label>
+            <input type="text" class="label-input" id="abPrompt" value="vehicle, pedestrian, motorcycle, traffic sign" placeholder="e.g. car, person, bicycle">
+          </div>
+        </div>
+        <div class="ab-preview" id="abPreview">
+          <div class="ab-idle" id="abIdle">
+            <div style="font-size:32px">🤖</div>
+            <div style="color:var(--text-2); font-size:12px; margin-top:8px">Ready to auto-annotate your dataset</div>
+            <div style="color:var(--text-3); font-size:11px; margin-top:4px">12,847 images · Est. time: ~18 min</div>
+          </div>
+          <div class="ab-running" id="abRunning" style="display:none">
+            <div class="ab-anim-grid" id="abAnimGrid"></div>
+            <div class="ab-run-stats">
+              <span id="abDone">0</span> / 12,847 annotated
+              <span class="ab-speed" id="abSpeed">· 142 img/min</span>
+            </div>
+            <div class="progress-bar-track" style="margin-top:10px">
+              <div class="progress-bar-fill animated" id="abFill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" id="abStartBtn" onclick="startAutobox()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Start Auto-boxing
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ REVIEW DATASET modal -->
+    <div class="modal modal-wide" id="modalReview">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#62d0ec" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Dataset Review — Quality Control
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="review-filter-btn active" onclick="filterReview('all',this)">All</span>
+          <span class="review-filter-btn" onclick="filterReview('ok',this)">✅ OK</span>
+          <span class="review-filter-btn" onclick="filterReview('issue',this)">⚠️ Issues</span>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="review-stats-bar">
+          <div class="rsb-item"><span class="rsb-v" style="color:var(--aqua)">8,941</span><span class="rsb-l">Approved</span></div>
+          <div class="rsb-item"><span class="rsb-v" style="color:#f87171">263</span><span class="rsb-l">Issues</span></div>
+          <div class="rsb-item"><span class="rsb-v" style="color:#fbbf24">3,643</span><span class="rsb-l">Pending</span></div>
+          <div class="rsb-item"><span class="rsb-v">9,204</span><span class="rsb-l">Total Reviewed</span></div>
+        </div>
+        <div class="review-grid" id="reviewGrid"></div>
+        <div class="modal-footer">
+          <span class="modal-hint">Click any image to approve ✅ or flag ⚠️</span>
+          <button class="btn btn-primary" onclick="closeModal(); showToast('✅ Review saved — 8,941 approved, 263 flagged')">Save Review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ CREATE DATASET VERSION modal -->
+    <div class="modal" id="modalVersion">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#87edea" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Create Dataset Version
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="ver-form">
+          <div class="form-group">
+            <label class="form-label">Version Name</label>
+            <input type="text" class="label-input" id="verName" value="v1.0" placeholder="e.g. v1.0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="label-input" id="verDesc" rows="2" placeholder="What changed in this version?" style="resize:vertical">Initial dataset — CCTV Traffic Monitoring. 12,847 images, 4 classes.</textarea>
+          </div>
+          <div class="ver-snapshot">
+            <div class="ver-snap-title">📸 Snapshot Summary</div>
+            <div class="ver-snap-row"><span>Total Images</span><span class="ver-snap-val">12,847</span></div>
+            <div class="ver-snap-row"><span>Annotated</span><span class="ver-snap-val" style="color:var(--aqua)">9,204 (71.6%)</span></div>
+            <div class="ver-snap-row"><span>Classes</span><span class="ver-snap-val">Vehicle, Pedestrian, Motorcycle, Sign</span></div>
+            <div class="ver-snap-row"><span>Split</span><span class="ver-snap-val">70 / 20 / 10</span></div>
+            <div class="ver-snap-row"><span>Date</span><span class="ver-snap-val" id="verDate"></span></div>
+          </div>
+        </div>
+        <div class="ver-history" id="verHistory">
+          <div class="ver-hist-title">📋 Version History</div>
+          <div id="verHistList"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="createVersion()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Lock & Create Version
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end modal-overlay -->
 
   <script src="app.js"></script>
 </body>
