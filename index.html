@@ -284,6 +284,57 @@
           </div>
 
           <div class="dataset-grid">
+            <!-- ── UPLOAD ZONE ── -->
+            <div class="card card-span4 upload-zone-card" id="uploadZoneCard">
+              <div class="card-header">
+                <span class="card-icon blue">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                </span>
+                Upload Training Data
+                <span class="card-header-note">Supports: JPG, PNG, MP4, ZIP · Max 500MB per batch</span>
+              </div>
+              <div class="upload-zone" id="uploadZone"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                ondrop="handleDrop(event)"
+                onclick="document.getElementById('fileInput').click()">
+                <input type="file" id="fileInput" multiple accept="image/*,video/*,.zip" style="display:none" onchange="handleFiles(this.files)">
+                <div class="uz-icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#398dca" stroke-width="1.5"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                </div>
+                <div class="uz-text">
+                  <span class="uz-primary">Drag & drop images or videos here</span>
+                  <span class="uz-secondary">or <span class="uz-link">click to browse</span> · Batch upload supported</span>
+                </div>
+                <div class="uz-formats">
+                  <span class="uz-fmt">JPG</span><span class="uz-fmt">PNG</span><span class="uz-fmt">BMP</span>
+                  <span class="uz-fmt">MP4</span><span class="uz-fmt">MOV</span><span class="uz-fmt">AVI</span>
+                  <span class="uz-fmt active">ZIP dataset</span>
+                </div>
+              </div>
+              <!-- Upload progress area (hidden until files dropped) -->
+              <div class="upload-progress-area" id="uploadProgressArea" style="display:none">
+                <div class="upa-header">
+                  <span id="uploadCountLabel">0 files selected</span>
+                  <button class="btn btn-primary" style="padding:4px 14px; font-size:11px" onclick="startUpload()">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/></svg>
+                    Start Upload
+                  </button>
+                  <button class="btn btn-secondary" style="padding:4px 10px; font-size:11px" onclick="clearUpload()">Clear</button>
+                </div>
+                <div class="upload-thumb-grid" id="uploadThumbGrid"></div>
+                <div class="upload-bar-wrap" id="uploadBarWrap" style="display:none">
+                  <div class="upload-bar-label">
+                    <span id="uploadBarText">Uploading...</span>
+                    <span id="uploadBarPct">0%</span>
+                  </div>
+                  <div class="progress-bar-track" style="margin-bottom:0">
+                    <div class="progress-bar-fill animated" id="uploadBarFill" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Stats row -->
             <div class="stat-strips">
               <div class="stat-strip">

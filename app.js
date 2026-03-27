@@ -1,4 +1,125 @@
-/* ══════════ TRAINING START ANIMATION ══════════ */
+/* ══════════ UPLOAD ZONE ══════════ */
+let uploadedFiles = [];
+
+function handleDragOver(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById('uploadZone').classList.add('drag-over');
+}
+
+function handleDragLeave(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag-over');
+}
+
+function handleDrop(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById('uploadZone').classList.remove('drag-over');
+  const files = e.dataTransfer.files;
+  if (files.length) handleFiles(files);
+}
+
+function handleFiles(files) {
+  uploadedFiles = [...uploadedFiles, ...Array.from(files)];
+  renderThumbs();
+  document.getElementById('uploadProgressArea').style.display = 'block';
+  document.getElementById('uploadBarWrap').style.display = 'none';
+  document.getElementById('uploadCountLabel').textContent = `${uploadedFiles.length} file${uploadedFiles.length > 1 ? 's' : ''} selected`;
+  showToast(`📁 ${files.length} file(s) added — click "Start Upload" to continue`);
+}
+
+function renderThumbs() {
+  const grid = document.getElementById('uploadThumbGrid');
+  grid.innerHTML = '';
+  uploadedFiles.forEach((file, i) => {
+    const div = document.createElement('div');
+    div.className = 'upload-thumb';
+    div.id = `thumb-${i}`;
+    const isImage = file.type.startsWith('image/');
+    if (isImage) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        div.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const icon = document.createElement('div');
+      icon.className = 'thumb-icon';
+      icon.textContent = file.name.endsWith('.zip') ? '🗜️' : file.type.startsWith('video/') ? '🎬' : '📄';
+      const name = document.createElement('div');
+      name.className = 'thumb-name';
+      name.textContent = file.name;
+      div.appendChild(icon);
+      div.appendChild(name);
+    }
+    const rm = document.createElement('button');
+    rm.className = 'thumb-remove';
+    rm.textContent = '✕';
+    rm.onclick = (e) => { e.stopPropagation(); removeFile(i); };
+    div.appendChild(rm);
+    grid.appendChild(div);
+  });
+}
+
+function removeFile(idx) {
+  uploadedFiles.splice(idx, 1);
+  if (uploadedFiles.length === 0) {
+    clearUpload();
+  } else {
+    renderThumbs();
+    document.getElementById('uploadCountLabel').textContent = `${uploadedFiles.length} file(s) selected`;
+  }
+}
+
+function clearUpload() {
+  uploadedFiles = [];
+  document.getElementById('uploadProgressArea').style.display = 'none';
+  document.getElementById('uploadBarWrap').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+}
+
+function startUpload() {
+  if (!uploadedFiles.length) return;
+  const barWrap = document.getElementById('uploadBarWrap');
+  const fill = document.getElementById('uploadBarFill');
+  const pct = document.getElementById('uploadBarPct');
+  const text = document.getElementById('uploadBarText');
+  barWrap.style.display = 'block';
+  let progress = 0;
+  const total = uploadedFiles.length;
+  text.textContent = `Uploading ${total} file(s) to workspace...`;
+  const iv = setInterval(() => {
+    progress += Math.random() * 8 + 4;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(iv);
+      fill.style.width = '100%';
+      pct.textContent = '100%';
+      text.textContent = `✓ ${total} file(s) uploaded successfully`;
+      // Mark thumbs as done
+      uploadedFiles.forEach((_, i) => {
+        const th = document.getElementById(`thumb-${i}`);
+        if (th) th.classList.add('done-thumb');
+      });
+      showToast(`✅ ${total} file(s) uploaded! Added to dataset queue.`);
+      // Update stat counter
+      const totalEl = document.querySelector('.ss-val');
+      if (totalEl) {
+        const cur = parseInt(totalEl.textContent.replace(/,/g, '')) || 12847;
+        const newVal = (cur + total).toLocaleString();
+        totalEl.textContent = newVal;
+      }
+    } else {
+      fill.style.width = progress + '%';
+      pct.textContent = Math.round(progress) + '%';
+    }
+  }, 80);
+}
+
+
 function startTraining() {
   const btn = event.currentTarget;
   btn.textContent = '⏳ Initializing...';
